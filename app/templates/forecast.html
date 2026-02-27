@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block page_title %}Time-Series Forecasting Engine{% endblock %}
+{% block page_subtitle %}Multi-algorithmic evaluation with automated selection via MAPE scoring.{% endblock %}
+
+{% block content %}
+<div class="grid-2col">
+    <div class="form-card">
+        <form method="POST" action="/forecast">
+            <div class="form-group">
+                <label for="state">Market Selection</label>
+                <select id="state" name="state" class="form-control">
+                    {% for st in states %}
+                    <option value="{{ st }}" {% if state_sel==st %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="horizon">Forecast Horizon (Years) : <span id="hz-val">{{ horizon }}</span></label>
+                <input type="range" id="horizon" name="horizon" min="1" max="15" value="{{ horizon }}"
+                    class="form-control" oninput="document.getElementById('hz-val').textContent = this.value">
+            </div>
+
+            <button type="submit" class="btn-primary">Generate Forecast</button>
+        </form>
+    </div>
+
+    <div>
+        {% if plot_html %}
+        <div class="metric-card" style="margin-bottom: 1.5rem;">
+            <h3 style="color: var(--accent-green); font-size: 1.1rem; margin-bottom: 0;">Best Model Selected
+                dynamically: <strong>{{ best_mod }}</strong></h3>
+        </div>
+
+        <div class="metrics-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="metric-card">
+                <h3>Validation MAPE</h3>
+                <div class="value">{{ "%.2f"|format(metrics.mape * 100) }}%</div>
+            </div>
+            <div class="metric-card">
+                <h3>Validation RMSE</h3>
+                <div class="value">{{ "%.3f"|format(metrics.rmse) }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Validation MAE</h3>
+                <div class="value">{{ "%.3f"|format(metrics.mae) }}</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Predictive Trajectory</h3>
+            <p class="chart-explanation">This time-series forecast predicts future alcohol consumption for the selected
+                market. The model dynamically selects the best algorithm (ARIMA, Prophet, etc.) based on historical
+                Error (MAPE). The shaded region represents the 95% confidence interval for the forecast.</p>
+            {{ plot_html | safe }}
+        </div>
+        {% elif error %}
+        <div class="metric-card danger">
+            <h3>Error generating forecast</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% else %}
+        <div class="chart-container"
+            style="display:flex; justify-content:center; align-items:center; min-height: 400px; color: var(--text-secondary);">
+            <p>Select parameters and generate to view forecast trajectory.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block page_title %}Executive Overview & Data Health{% endblock %}
+{% block page_subtitle %}Automated preprocessing pipeline ensuring data integrity before algorithmic ingest.{% endblock
+%}
+
+{% block content %}
+<div class="metrics-grid">
+    <div class="metric-card">
+        <h3>Total Records Processed</h3>
+        <div class="value">{{ "{:,}".format(total_records) }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>Date Range</h3>
+        <div class="value">{{ min_year }} - {{ max_year }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>Geographic Regions</h3>
+        <div class="value">{{ regions_count }}</div>
+    </div>
+</div>
+
+<div class="chart-container">
+    <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">National Meta-Trend Analysis</h3>
+    <p class="chart-explanation">This line chart illustrates the overall national trend of per capita alcohol
+        consumption over the years. It acts as our baseline for macro-level analysis.</p>
+    {{ plot_html | safe }}
+</div>
+
+<div class="chart-container">
+    <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">State-Level Exploratory Data Analysis</h3>
+    <p class="chart-explanation">The bubble graph below displays the most recent year's consumption data for each state.
+        The size of the bubble represents the volume of per capita consumption, allowing for quick visual identification
+        of states with extreme consumption patterns.</p>
+    {{ bubble_html | safe }}
+</div>
+
+<div class="chart-container table-responsive">
+    <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Data Integrity Sample</h3>
+    <p class="chart-explanation">A preview of the processed dataset, verifying that standard structural formatting has
+        been securely applied.</p>
+    {{ table_html | safe }}
+</div>
+{% endblock %}

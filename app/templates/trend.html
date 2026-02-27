@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block page_title %}Anomaly & Structural Break Detection Algorithms{% endblock %}
+{% block page_subtitle %}Multi-layered volatility diagnostics and jump identification.{% endblock %}
+
+{% block content %}
+<div class="form-card" style="display: flex; gap: 2rem; align-items: flex-end; flex-wrap: wrap;">
+    <form method="POST" action="/trend"
+        style="display: flex; gap: 2rem; align-items: flex-end; flex-wrap: wrap; width: 100%;">
+        <div class="form-group" style="margin-bottom: 0; min-width: 250px;">
+            <label for="state">Jurisdiction</label>
+            <select id="state" name="state" class="form-control">
+                {% for st in states %}
+                <option value="{{ st }}" {% if state_sel==st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0; display:flex; gap:10px; align-items:center;">
+            <input type="checkbox" id="show_z" name="show_z" value="1" {% if show_z %}checked{% endif %}
+                style="width:18px; height:18px; accent-color: var(--accent-blue);">
+            <label for="show_z" style="margin-bottom:0;">Standardize with robust Z-Scores</label>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0; display:flex; gap:10px; align-items:center;">
+            <input type="checkbox" id="show_if" name="show_if" value="1" {% if show_if %}checked{% endif %}
+                style="width:18px; height:18px; accent-color: var(--accent-blue);">
+            <label for="show_if" style="margin-bottom:0;">Isolate multi-variate outliers (Isolation Forest)</label>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0; display:flex; gap:10px; align-items:center;">
+            <input type="checkbox" id="show_breaks" name="show_breaks" value="1" {% if show_breaks %}checked{% endif %}
+                style="width:18px; height:18px; accent-color: var(--accent-blue);">
+            <label for="show_breaks" style="margin-bottom:0;">Map structural breaks (PELT Algorithm)</label>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: auto;">Compute Variance Models</button>
+    </form>
+</div>
+
+{% if plot_html %}
+<div class="chart-container">
+    <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Variance & Anomaly Map</h3>
+    <p class="chart-explanation">This visualization identifies anomalous consumption periods. Z-Scores highlight
+        statistically significant deviations, while Isolation Forests detect multivariate anomalies. The structural
+        breaks indicate years where a fundamental shift in consumption behavior occurred.</p>
+    {{ plot_html | safe }}
+</div>
+{% else %}
+<div class="chart-container"
+    style="display:flex; justify-content:center; align-items:center; min-height: 400px; color: var(--text-secondary);">
+    <p>Select parameters and compute models to view diagnostics.</p>
+</div>
+{% endif %}
+
+{% endblock %}

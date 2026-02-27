@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block page_title %}Macro-Behavioral Group Clustering{% endblock %}
+{% block page_subtitle %}Unsupervised K-Means behavioral classification based on calculated growth momentum & volatility
+matrices.{% endblock %}
+
+{% block content %}
+<div class="grid-2col">
+    <div class="chart-container">
+        <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Customer Segment Bubble Graph</h3>
+        <p class="chart-explanation">This bubble chart segments states into distinct groups based on their consumption
+            behavior. The X-axis represents average consumption over the period, while the Y-axis shows the overall
+            growth rate (CAGR). The bubble size visually encodes the consumption volatility over time, giving insight
+            into how stable a state's consumption pattern is.</p>
+        {{ plot_html | safe }}
+    </div>
+
+    <div class="chart-container table-responsive">
+        <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Cluster Operational Profiles</h3>
+        <p class="chart-explanation">This table breaks down each identified customer segment, detailing average
+            consumption volumes, volatility, and trend directions. It is vital for understanding behavioral differences
+            across the demographic regions.</p>
+        {{ summary_html | safe }}
+    </div>
+</div>
+
+<div class="chart-container table-responsive" style="margin-top: 2rem;">
+    <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Detailed Granular Output</h3>
+    <p class="chart-explanation">A completely granular view of every state, allowing for precise investigation into
+        individual behavioral metrics and categorical cluster assignments.</p>
+    {{ detail_html | safe }}
+</div>
+{% endblock %}

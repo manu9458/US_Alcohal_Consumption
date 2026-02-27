@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Alcohol Consumption Intelligence Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <h2>Intelligence Platform</h2>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Overview & Data Health</a></li>
+            <li><a href="/forecast" class="{% if request.path == '/forecast' %}active{% endif %}">1. Forecast Explorer</a></li>
+            <li><a href="/policy" class="{% if request.path == '/policy' %}active{% endif %}">2. Policy Impact Analyzer</a></li>
+            <li><a href="/trend" class="{% if request.path == '/trend' %}active{% endif %}">3. Trend Monitor</a></li>
+            <li><a href="/intelligence" class="{% if request.path == '/intelligence' %}active{% endif %}">4. State Intelligence</a></li>
+            <li><a href="/scenario" class="{% if request.path == '/scenario' %}active{% endif %}">5. Scenario Simulator</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>{% block page_title %}{% endblock %}</h1>
+            <p>{% block page_subtitle %}{% endblock %}</p>
+        </header>
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

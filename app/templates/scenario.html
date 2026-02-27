@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block page_title %}Predictive Macro Scenario Engine{% endblock %}
+{% block page_subtitle %}Simulate deterministic high and low growth scenarios overlaid on probabilistic base.{% endblock
+%}
+
+{% block content %}
+<div class="grid-2col">
+    <div class="form-card">
+        <form method="POST" action="/scenario">
+            <div class="form-group">
+                <label for="state">Model Focus State</label>
+                <select id="state" name="state" class="form-control">
+                    {% for st in states %}
+                    {% if st != "National" %}
+                    <option value="{{ st }}" {% if state_sel==st %}selected{% endif %}>{{ st }}</option>
+                    {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="high_mod">High Growth Shock Catalyst (% annualized) : <span id="hq-val"
+                        style="color:var(--accent-green);">{{ high_mod }}%</span></label>
+                <input type="range" id="high_mod" name="high_mod" min="0" max="10" step="0.5" value="{{ high_mod }}"
+                    class="form-control" oninput="document.getElementById('hq-val').textContent = this.value + '%'">
+            </div>
+
+            <div class="form-group">
+                <label for="low_mod">Low Growth Disruption Vector (% annualized) : <span id="lq-val"
+                        style="color:var(--accent-red);">{{ low_mod }}%</span></label>
+                <input type="range" id="low_mod" name="low_mod" min="-10" max="0" step="0.5" value="{{ low_mod }}"
+                    class="form-control" oninput="document.getElementById('lq-val').textContent = this.value + '%'">
+            </div>
+
+            <button type="submit" class="btn-primary">Run Simulation Protocol</button>
+        </form>
+    </div>
+
+    <div>
+        {% if plot_html %}
+        <div class="chart-container">
+            <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Scenario Forecast Projection</h3>
+            <p class="chart-explanation">This simulation compares the baseline projected consumption against high-growth
+                and low-growth macroeconomic scenarios. It allows strategic planners to visualize worst-case and
+                best-case consumption trajectories.</p>
+            {{ plot_html | safe }}
+        </div>
+
+        <div class="chart-container table-responsive">
+            <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Terminal Year KPI Delta Analysis (2030
+                projected base)</h3>
+            <p class="chart-explanation">A quantitative breakdown of exactly how much each scenario diverges from the
+                baseline absolute consumption volume at the terminal forecast year.</p>
+            {{ table_html | safe }}
+        </div>
+        {% elif error %}
+        <div class="metric-card danger">
+            <h3>Error running simulation</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% else %}
+        <div class="chart-container"
+            style="display:flex; justify-content:center; align-items:center; min-height: 400px; color: var(--text-secondary);">
+            <p>Select state and scenario bounds to execute simulation.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

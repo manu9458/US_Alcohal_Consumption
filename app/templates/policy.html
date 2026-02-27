@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block page_title %}Causal Impact & Policy Intervention Analysis{% endblock %}
+{% block page_subtitle %}Interrupted Time Series testing to isolate exogenous shocks on behavioral habits.{% endblock %}
+
+{% block content %}
+<div class="grid-2col">
+    <div class="form-card">
+        <form method="POST" action="/policy">
+            <div class="form-group">
+                <label for="state">Target Market</label>
+                <select id="state" name="state" class="form-control">
+                    {% for st in states %}
+                    <option value="{{ st }}" {% if state_sel==st %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="event">Macro Event Exogenous Shock</label>
+                <select id="event" name="event" class="form-control">
+                    {% for ev_name, ev_year in events.items() %}
+                    <option value="{{ ev_name }}" {% if ev_sel==ev_name %}selected{% endif %}>{{ ev_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary">Calculate Impact</button>
+        </form>
+    </div>
+
+    <div>
+        {% if error %}
+        <div class="metric-card danger" style="margin-bottom: 1.5rem;">
+            <h3>Status Warning</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% elif has_result %}
+        <div class="metrics-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="metric-card">
+                <h3>Estimated Volume Shift</h3>
+                <div class="value">{{ "%.4f"|format(res.effect_size_absolute) }} gal</div>
+            </div>
+            <div class="metric-card">
+                <h3>Relative Disruption (%)</h3>
+                <div class="value">{{ "%.2f"|format(res.effect_size_percent) }}%</div>
+            </div>
+            <div class="metric-card {% if res.statistically_significant %}success{% else %}danger{% endif %}">
+                <h3>Statistical Significance</h3>
+                <div class="value" style="font-size: 1.5rem;">
+                    {% if res.statistically_significant %}Significant{% else %}Insignificant{% endif %}
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 5px;">p={{ "%.4f"|format(res.p_value_level_shift) }}
+                </p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Intervention Impact Visualization</h3>
+            <p class="chart-explanation">The actual historical delivery (solid line) is compared against a synthetic
+                counterfactual (dashed red line)—what would have likely happened if the macro event had never occurred.
+                The vertical green line marks the exact timing of the intervention.</p>
+            {{ plot_html | safe }}
+        </div>
+        {% else %}
+        <div class="chart-container"
+            style="display:flex; justify-content:center; align-items:center; min-height: 400px; color: var(--text-secondary);">
+            <p>Select market and event to analyze impact.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
