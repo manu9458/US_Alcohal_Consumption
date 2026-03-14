@@ -3,7 +3,7 @@ numpy==1.26.4
 matplotlib==3.8.2
 seaborn==0.13.2
 statsmodels==0.14.1
-scikit-learn==1.4.0
+scikit-learn==1.5.0
 xgboost==2.0.3
 prophet==1.1.5
 ruptures==1.1.9
